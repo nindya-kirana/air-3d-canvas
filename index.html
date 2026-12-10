@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Air Canvas 3D</title>
+<style>
+body{margin:0;background:#0b0d12;color:#ddd;font:14px system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:12px}
+#stage{position:relative;aspect-ratio:16/9;background:#10131a}
+#stage canvas{position:absolute;inset:0;width:100%;height:100%}
+#bar{position:absolute;z-index:2;top:1%;left:1%;right:1%;display:flex;gap:3px;height:9%}
+#bar button{flex:1;min-width:0;padding:0;font-size:clamp(7px,1.1vw,12px);overflow:hidden}
+button{background:#2a2a30;color:#eee;border:1px solid #666;border-radius:4px;cursor:pointer}
+button.on{background:#14465a;border-color:#fc0}
+button.hot{border-color:#fc0;box-shadow:inset 0 -5px #fc0}
+#cam{position:absolute;right:1%;bottom:2%;width:23%;transform:scaleX(-1)}
+#info{position:absolute;left:1%;top:12%;white-space:pre;pointer-events:none;font-size:clamp(9px,1.2vw,13px)}
+.panel{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin-top:10px}
+.panel button{padding:8px 14px}
+</style>
+<script type="importmap">{"imports":{
+"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+"three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<main>
+<div id="stage">
+  <canvas id="gl"></canvas><canvas id="hud" width="960" height="540"></canvas>
+  <div id="bar"></div><div id="info"></div><video id="cam" playsinline muted></video>
+</div>
+<div class="panel">
+  <button id="start">Mulai kamera</button>
+  <label>Radius kuas <input id="brush" type="range" min="20" max="180" value="70"></label>
+  <label>Warna objek <input id="color" type="color" value="#44aaff"></label>
+  <button id="reset">Reset kamera</button>
+</div>
+<p>Cubit: geser/pahat · Kepalan: putar · 2× cubit: skala/roll · Dua jari: orbit · Tahan telunjuk: pilih/klik</p>
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
